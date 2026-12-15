@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jQuery Animation</title>
+<link rel="stylesheet" href="../lab.css">
+
+</head>
+<body>
+<main>
+<h1>jQuery Content and Animation</h1>
+<p id="paragraph">This is the original paragraph.</p><ul id="list"><li>Original item</li></ul>
+<label>Text to append <input id="content" value="New lab note"></label>
+<button id="append">Append content</button> <button id="animate">Animate box</button>
+<div id="box" style="background:#086367;color:white;width:140px;padding:12px;margin-top:16px">Animated box</div>
+<script src="../vendor/jquery.js"></script>
+<script>
+$('#append').on('click', () => {
+  const text = $('#content').val().trim();
+  if (!text) return;
+  $('#paragraph').append(document.createTextNode(' ' + text));
+  $('#list').append($('<li>').text(text));
+});
+$('#animate').on('click', () => {
+  const box = $('#box');
+  const expanded = box.toggleClass('expanded').hasClass('expanded');
+  box.stop(true).css('background-color', expanded ? '#563185' : '#086367')
+    .animate({ width: expanded ? 220 : 140, padding: expanded ? 20 : 12 },
+      matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500);
+});
+</script>
+</main>
+</body>
+</html>

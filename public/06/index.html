@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator</title>
+<link rel="stylesheet" href="../lab.css">
+
+</head>
+<body>
+<main>
+<h1>JavaScript Calculator</h1>
+<label>First number <input id="first" type="number" step="any"></label>
+<label>Second number <input id="second" type="number" step="any"></label>
+<div id="operations">
+<button data-op="add">Add</button> <button data-op="subtract">Subtract</button>
+<button data-op="multiply">Multiply</button> <button data-op="divide">Divide</button>
+<button data-op="remainder">Remainder</button> <button data-op="power">Power</button>
+<button data-op="root">Square root</button> <button data-op="square">Square</button>
+</div>
+<output id="answer" aria-live="polite"></output>
+<script>
+const operations = {
+  add: (a, b) => a + b, subtract: (a, b) => a - b,
+  multiply: (a, b) => a * b, divide: (a, b) => a / b,
+  remainder: (a, b) => a % b, power: (a, b) => a ** b,
+  root: a => Math.sqrt(a), square: a => a * a
+};
+document.querySelector('#operations').addEventListener('click', event => {
+  const operation = operations[event.target.dataset.op];
+  if (!operation) return;
+  const a = document.querySelector('#first').valueAsNumber;
+  const b = document.querySelector('#second').valueAsNumber;
+  const answer = document.querySelector('#answer');
+  if (!Number.isFinite(a) || (operation.length === 2 && !Number.isFinite(b))) {
+    answer.textContent = 'Enter the required numbers.';
+    return;
+  }
+  const result = operation(a, b);
+  answer.textContent = Number.isFinite(result) ? 'Result = ' + result : 'No finite real result.';
+});
+</script>
+</main>
+</body>
+</html>

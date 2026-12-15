@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajax Demonstration</title>
+<link rel="stylesheet" href="../lab.css">
+
+</head>
+<body>
+<main>
+<h1>Ajax in JavaScript and jQuery</h1>
+<button id="xhr">Load text with XHR</button> <button id="ajax">Load text with $.ajax</button>
+<button id="json">Load with $.getJSON</button> <button id="parse">Parse with $.parseJSON</button>
+<pre id="result" aria-live="polite">Choose a method.</pre>
+<script src="../vendor/jquery.js"></script>
+<script>
+const show = message => { document.querySelector('#result').textContent = message; };
+const failure = () => show('Could not load the requested file.');
+$('#xhr').on('click', () => {
+  const request = new XMLHttpRequest();
+  request.open('GET', 'message.txt');
+  request.onload = () => request.status === 200 ? show('XMLHttpRequest: ' + request.responseText) : failure();
+  request.onerror = failure;
+  request.send();
+});
+$('#ajax').on('click', () => {
+  $.ajax({ url: 'message.txt', dataType: 'text' }).done(text => show('$.ajax: ' + text)).fail(failure);
+});
+$('#json').on('click', () => {
+  $.getJSON('data.json').done(data => show('$.getJSON: ' + JSON.stringify(data, null, 2))).fail(failure);
+});
+$('#parse').on('click', () => {
+  const data = $.parseJSON('{"course":"Web Technology","program":10}');
+  show('$.parseJSON: ' + data.course + ', Program ' + data.program);
+});
+</script>
+</main>
+</body>
+</html>

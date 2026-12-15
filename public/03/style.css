@@ -1,0 +1,11 @@
+h2 { color: #176968; }
+h3 { letter-spacing: .05em; }
+hr { border: 0; border-top: 2px dashed #90bfc2; }
+p { line-height: 1.6; }
+div { padding: 0 1rem; }
+span { font-weight: 700; }
+time { font-variant-numeric: tabular-nums; }
+img { border-radius: 12px; }
+a:hover { color: #5a3290; }
+.accent { background: #ffedb1; }
+#featured { border-left: 4px solid #206d72; background: #eaf7f7; }

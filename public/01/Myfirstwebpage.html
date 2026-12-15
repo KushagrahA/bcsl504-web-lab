@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My First Web Page</title>
+<link rel="stylesheet" href="../lab.css">
+<style>
+.ticker { overflow: hidden; background: #e8f3f4; padding: .5rem; font-weight: 700; }
+.ticker span { display: inline-block; animation: move 5s ease-in-out infinite alternate; }
+@keyframes move { to { transform: translateX(min(45vw, 510px)); } }
+@media (prefers-reduced-motion: reduce) { .ticker span { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+<div class="ticker"><span>Basic HTML Tags</span></div>
+<h1>Kushagrah Agrawal</h1>
+<h2>Education</h2>
+<p><strong>Bangalore Institute of Technology</strong><br>Computer Science and Engineering</p>
+<hr>
+<h3>Projects and interests</h3>
+<p>I enjoy building <em>web applications</em> and learning about <mark>algorithms</mark> and creative tools.</p>
+<h4>Public work</h4>
+<p><a href="https://github.com/KushagrahA">GitHub projects</a></p>
+<h5>Tools I use</h5>
+<pre>Python       Problem solving
+JavaScript   Browser applications
+Git          Version control</pre>
+<h6>Study note</h6>
+<blockquote>I learn by building, testing, and explaining what I built.</blockquote>
+<p><code>O(n<sup>2</sup>)</code> is quadratic. In a<sub>i</sub>, the subscript denotes an index.</p>
+<p><del>Read only</del> <ins>Read and practise</ins> <small>· My study routine</small></p>
+</main>
+</body>
+</html>

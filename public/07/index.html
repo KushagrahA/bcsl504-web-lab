@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Conversion</title>
+<link rel="stylesheet" href="../lab.css">
+
+</head>
+<body>
+<main>
+<h1>JSON, CSV, Dates and SHA-256</h1>
+<label>JSON<textarea id="source">[{"name":"Ada","score":92}]</textarea></label>
+<label>CSV<textarea id="csv">name,score
+Ada,92</textarea></label>
+<label>JSON date <input id="date" value='"2026-12-15T00:00:00Z"'></label>
+<label>Text <input id="text" value="hello"></label>
+<button id="parse">Parse JSON</button> <button id="iso">Parse date</button>
+<button id="export">JSON to CSV</button> <button id="import">CSV to JSON</button>
+<button id="hash">SHA-256</button><pre id="result" aria-live="polite"></pre>
+<script src="../vendor/papaparse.js"></script><script src="conversion.js"></script>
+</main>
+</body>
+</html>
