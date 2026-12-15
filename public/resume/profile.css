@@ -1,36 +1,36 @@
-:root { font-family: system-ui, sans-serif; color: #17243a; background: #f7f8fb; line-height: 1.55; }
+:root { font-family: system-ui, sans-serif; color: #282638; background: #f7f7fa; line-height: 1.55; }
 * { box-sizing: border-box; }
 body { margin: 0; }
-a { color: #254fa4; text-underline-offset: .2em; }
-a:focus-visible, button:focus-visible { outline: 3px solid #6d95ff; outline-offset: 3px; }
+a { color: #5b4277; text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible { outline: 3px solid #775b9b; outline-offset: 3px; }
 .shell { max-width: 1100px; margin: auto; padding-inline: clamp(20px, 5vw, 56px); }
-.site-header { background: white; border-bottom: 1px solid #dce2eb; }
+.site-header { background: white; border-bottom: 1px solid #e2dde9; }
 .site-header .shell { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding-block: 14px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #17243a; font-weight: 750; }
-.initials { display: grid; place-items: center; border-radius: 7px; width: 34px; height: 34px; background: #203e78; color: white; font-size: .85rem; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #282638; font-weight: 750; }
+.initials { display: grid; place-items: center; border-radius: 7px; width: 34px; height: 34px; background: #675383; color: white; font-size: .85rem; }
 nav { display: flex; gap: 6px; }
-nav a { text-decoration: none; padding: 6px 12px; color: #354663; border-radius: 6px; }
-nav [aria-current] { background: #eaf0ff; color: #214487; font-weight: 700; }
-.hero { background: #142747; color: #fff; padding-block: clamp(35px, 8vw, 78px); }
+nav a { text-decoration: none; padding: 6px 12px; color: #4f465e; border-radius: 6px; }
+nav [aria-current] { background: #f0e9f7; color: #544066; font-weight: 700; }
+.hero { background: linear-gradient(110deg, #e9e4f2, #e8efeb); color: #282638; padding-block: clamp(35px, 8vw, 78px); }
 .hero h1 { font-size: clamp(2.4rem, 6.4vw, 4.9rem); letter-spacing: -.065em; line-height: 1.05; margin: 0 0 12px; }
-.hero .role { font-size: clamp(1.05rem, 3vw, 1.3rem); color: #b4ceff; margin: 0 0 17px; }
-.hero .intro { max-width: 58ch; color: #e0e9fa; margin: 0; }
+.hero .role { font-size: clamp(1.05rem, 3vw, 1.3rem); color: #59466e; margin: 0 0 17px; }
+.hero .intro { max-width: 58ch; color: #433c50; margin: 0; }
 .profile-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
-.profile-links a { color: #e8efff; }
+.profile-links a { color: #513b6b; }
 .content { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 24px; padding-block: 34px 52px; }
 h2 { font-size: 1.35rem; margin: 0 0 10px; letter-spacing: -.02em; }
 h3 { margin: 0; font-size: 1.12rem; }
-.card { background: white; border: 1px solid #dce2eb; border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
+.card { background: white; border: 1px solid #e2dde9; border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
 .card p { margin: 8px 0 0; }
-.stack { color: #3d5681; font-size: .88rem; }
-footer { border-top: 1px solid #dce2eb; padding-block: 16px; font-size: .9rem; color: #4c5b71; }
+.stack { color: #60536d; font-size: .88rem; }
+footer { border-top: 1px solid #e2dde9; padding-block: 16px; font-size: .9rem; color: #62596d; }
 .bio { max-width: 760px; padding-block: 28px 48px; }
 dl { margin: 0; }
-dt { font-weight: 700; color: #344b71; }
+dt { font-weight: 700; color: #59496b; }
 dd { margin: 2px 0 13px; }
-button { border: 0; border-radius: 7px; color: white; background: #254987; padding: 9px 14px; font: inherit; cursor: pointer; }
+button { border: 0; border-radius: 7px; color: white; background: #675383; padding: 9px 14px; font: inherit; cursor: pointer; }
 @media (max-width: 700px) { .content { grid-template-columns: 1fr; } }
 @media print { nav, button, footer { display: none; } .hero { color: #000; background: #fff; } .hero .role, .hero .intro { color: #000; } }
-.project-link { color: #214987; text-decoration-thickness: 1px; }
-.project-link:hover { color: #142747; }
+.project-link { color: #5b4277; text-decoration-thickness: 1px; }
+.project-link:hover { color: #e9e4f2; }
 .project-link span { font-size: .8em; }
