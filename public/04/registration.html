@@ -4,23 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Registration Form</title>
-<link rel="stylesheet" href="../lab.css">
+<style>
+body { background:#afd0e3; font: 16px Arial,sans-serif; margin:0; padding:32px 12px; color:#224e44; }
+main { width:min(100%, 500px); box-sizing:border-box; margin:auto; padding:18px; border-radius:20px; background:#fffaf2; }
+.name { color:#343434; margin: 0 0 10px; }
+h1 { color:#254568; text-align:center; background:#f7e4be; margin:0 0 12px; padding:12px; border-radius:8px; }
+form { border:1px solid #b8b0a2; border-radius:20px; padding:12px; }
+table { width:100%; border-spacing:0 9px; }
+th { text-align:left; padding-right:8px; }
+input:not([type=checkbox],[type=radio]), textarea { width:100%; box-sizing:border-box; background:#e3eef4; border:1px solid #85929a; border-radius:6px; padding:6px; }
+button { border:0; border-radius:20px; background:#a64243; color:white; padding:9px 17px; font:inherit; cursor:pointer; }
+.actions, output { text-align:center; }
+output { display:block; margin-top:8px; }
+#demo { font-size:.88rem; }
+</style>
 
 </head>
 <body>
 <main>
-<h1>Workshop Registration</h1>
-<form id="registration">
+<p class="name">Name: Kushagrah Agrawal</p>
+<h1>Registration Form</h1>
+<form id="registration" autocomplete="off">
 <table>
 <tr><th><label for="name">Name</label></th><td><input id="name" required></td></tr>
 <tr><th><label for="email">Email</label></th><td><input id="email" type="email" required></td></tr>
-<tr><th><label for="date">Preferred date</label></th><td><input id="date" type="date"></td></tr>
-<tr><th><label for="year">Year</label></th><td><select id="year"><option>First</option><option>Second</option><option>Third</option><option>Fourth</option></select></td></tr>
-<tr><th scope="row">Session</th><td><label><input type="radio" name="session" checked> Morning</label><label><input type="radio" name="session"> Afternoon</label></td></tr>
-<tr><th><label for="notes">Notes</label></th><td><textarea id="notes"></textarea></td></tr>
-<tr><th scope="row">Confirmation</th><td><label><input type="checkbox" required> I have checked the details.</label></td></tr>
+<tr><th><label for="password">Password</label></th><td><input id="password" type="password" autocomplete="new-password" aria-describedby="demo"></td></tr>
+<tr><th scope="row">Gender</th><td><label><input type="radio" name="gender" value="female"> Female</label> <label><input type="radio" name="gender" value="male"> Male</label></td></tr>
+<tr><th><label for="course">Course</label></th><td><select id="course"><option>BCA</option><option>BE</option><option>BSc</option></select></td></tr>
+<tr><th scope="row">Skills</th><td><label><input type="checkbox"> HTML</label> <label><input type="checkbox"> CSS</label> <label><input type="checkbox"> JS</label></td></tr>
+<tr><th><label for="address">Address</label></th><td><textarea id="address" rows="2"></textarea></td></tr>
 </table>
-<button>Preview registration</button> <button type="reset">Clear</button>
+<p id="demo">Use sample details for this demonstration.</p>
+<div class="actions"><button>Register</button> <button type="reset">Clear</button></div>
 <output id="result" aria-live="polite"></output>
 </form>
 <script>
@@ -28,6 +43,7 @@ const form = document.querySelector('#registration');
 const result = document.querySelector('#result');
 form.addEventListener('submit', event => {
   event.preventDefault();
+  document.querySelector('#password').value = '';
   result.textContent = 'Registration preview ready.';
 });
 form.addEventListener('reset', () => { result.textContent = ''; });

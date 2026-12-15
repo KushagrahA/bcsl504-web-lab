@@ -4,33 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My First Web Page</title>
-<link rel="stylesheet" href="../lab.css">
 <style>
-.ticker { overflow: hidden; background: #e8f3f4; padding: .5rem; font-weight: 700; }
-.ticker span { display: inline-block; animation: move 5s ease-in-out infinite alternate; }
-@keyframes move { to { transform: translateX(min(45vw, 510px)); } }
-@media (prefers-reduced-motion: reduce) { .ticker span { animation: none; } }
+.name { margin: 0; }
+.ticker { overflow: hidden; text-align: center; font-size: 1.2rem; }
+.ticker strong { display: inline-block; animation: move 5s ease-in-out infinite alternate; }
+@keyframes move { from { transform: translateX(-25vw); } to { transform: translateX(25vw); } }
+@media (prefers-reduced-motion: reduce) { .ticker strong { animation: none; } }
 </style>
 </head>
 <body>
 <main>
-<div class="ticker"><span>Basic HTML Tags</span></div>
-<h1>Kushagrah Agrawal</h1>
-<h2>Education</h2>
-<p><strong>Bangalore Institute of Technology</strong><br>Computer Science and Engineering</p>
+<p class="name">Name: Kushagrah Agrawal</p>
+<div class="ticker"><strong>Basic HTML Tags</strong></div>
+<h1>Heading one</h1>
+<h2>Heading two</h2>
+<h3>Heading three</h3>
+<h4>Heading four</h4>
+<h5>Heading five</h5>
+<h6>Heading six</h6>
+<p>This is a paragraph</p>
 <hr>
-<h3>Projects and interests</h3>
-<p>I enjoy building <em>web applications</em> and learning about <mark>algorithms</mark> and creative tools.</p>
-<h4>Public work</h4>
-<p><a href="https://github.com/KushagrahA">GitHub projects</a></p>
-<h5>Tools I use</h5>
-<pre>Python       Problem solving
-JavaScript   Browser applications
-Git          Version control</pre>
-<h6>Study note</h6>
-<blockquote>I learn by building, testing, and explaining what I built.</blockquote>
-<p><code>O(n<sup>2</sup>)</code> is quadratic. In a<sub>i</sub>, the subscript denotes an index.</p>
-<p><del>Read only</del> <ins>Read and practise</ins> <small>· My study routine</small></p>
+<p>Line one<br>Line two: learn HTML easily</p>
+<pre>    HTML
+    CSS
+    WEB DEV</pre>
+<blockquote>Bangalore Institute of Technology · Computer Science and Engineering</blockquote>
+<p><b>Bold text</b><br><i>Italic text</i><br><u>Underlined text</u><br><strong>Strong text</strong><br><em>Emphasized text</em></p>
 </main>
 </body>
 </html>

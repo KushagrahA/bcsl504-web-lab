@@ -15,7 +15,7 @@ Ten Web Technology Laboratory exercises and two programming assignments for Bang
 | 09 · jQuery content and animation | [Program 09](public/09) | [Screenshot](output/09.png) |
 | 10 · Ajax | [Program 10](public/10) | [Screenshot](output/10.png) |
 
-Program 02 uses the reference timetable from the lab sheet. Program 07 uses Papa Parse for CSV and includes a Node.js version of the SHA-256 program.
+The PNGs are direct browser captures of these programs. Programs 01–06 follow the supplied lab record examples, including the photographed CSE-B timetable for Program 02. The registration capture uses sample data. Program 07 uses Papa Parse for CSV and includes a Node.js version of the SHA-256 program.
 
 ## Run locally
 
@@ -33,7 +33,7 @@ For local PHP testing, use a temporary copy of `public/` with `api/` copied into
 ## Live links
 
 - [Programs 1–10](https://kushagraha.github.io/bcsl504-web-lab/public/)
-- [Assignment 1 · Résumé and bio-data](https://kushagraha.github.io/bcsl504-web-lab/public/resume/)
-- [Assignment 2 · Workshop application](https://kushagraha.github.io/bcsl504-web-lab/public/application/)
+- [Assignment 1 · Résumé and bio-data](https://bcsl504-web-lab.vercel.app/resume/)
+- [Assignment 2 · Workshop application](https://bcsl504-web-lab.vercel.app/application/)
 
-GitHub Pages hosts the public application and runs the PHP handler in the browser through WebAssembly. The server deployment uses the same handler as a PHP HTTP endpoint.
+The Vercel application posts to a server-side PHP endpoint. The GitHub Pages mirror runs the same PHP handler in the browser through WebAssembly.

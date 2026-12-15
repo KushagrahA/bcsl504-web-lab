@@ -4,19 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Campus Chronicle</title>
-<link rel="stylesheet" href="../lab.css">
-<style>header,footer { background:#e8f3f4; padding: 10px 20px; } figure { margin-inline:0; } aside { background:#fff6df; padding:12px; margin-block:16px; }</style>
+<style>
+body { background:#f5f5f5; font: 16px Arial,sans-serif; margin:0; padding:20px 12px; }
+main { max-width:840px; margin:auto; background:#f8f0dd; }
+header, footer { background:#284461; color:white; text-align:center; padding:12px; }
+header h1 { margin:0; }
+header p, aside p, article p { margin:.4rem 0 0; }
+h2, h3 { font-size:1rem; margin:0 0 .4rem; }
+.national { padding:12px; background:#c4deea; }
+.stories { display:flex; flex-wrap:wrap; gap:8px; }
+article { flex:1 1 245px; border-left:3px solid #4f697b; padding:10px; background:#fff; }
+aside { background:#f8e893; padding:12px; }
+figure { background:#456381; color:#fff2b1; text-align:center; margin:12px; padding:16px; border-radius:6px; }
+.front-page { max-width:560px; margin:0 auto 8px; background:#fbf5e6; color:#252423; text-align:left; padding:14px; font-family:Georgia,serif; }
+.front-page h2 { text-align:center; font-size:1.25rem; }
+.front-page h3 { font-size:1.65rem; }
+.columns { columns:2 160px; }
+.columns p { margin:0 0 8px; }
+.scores { text-align:center; }
+table { width:100%; border-collapse:collapse; background:#f4d4cf; }
+td, th { border:1px solid #aa8b89; padding:5px; }
+</style>
 </head>
 <body>
 <main>
-<header><h1>Campus Chronicle</h1><p>Web Technology Lab · Sample campus edition</p></header>
-<section aria-label="News"><article><h2>Students build browser projects</h2>
-<p>The web laboratory brings together document structure, styling and interactive behaviour.</p>
-<figure><img src="../03/web-lab.png" alt="Illustration of a browser layout" width="500"><figcaption>From HTML structure to a styled page.</figcaption></figure>
-</article></section>
-<aside><h2>Workshop schedule</h2><table><thead><tr><th>Session</th><th>Topic</th></tr></thead>
-<tbody><tr><td>Morning</td><td>Semantic HTML</td></tr><tr><td>Afternoon</td><td>Interactive pages</td></tr></tbody></table></aside>
-<footer><p>Campus Chronicle · Student lab demonstration</p></footer>
+<header><h1>DAILY NEWS</h1><p>Today's Latest News</p></header>
+<section class="national"><h2>National News</h2><div class="stories">
+<article><h3>India Makes Progress in Technology</h3><p>India is making progress in technology and digital services.</p></article>
+<article><h3>Education News</h3><p>Students use modern technology to learn and collaborate.</p></article>
+</div></section>
+<aside><h2>Quick News</h2><p>Sports and weather updates are available here.</p></aside>
+<figure><div class="front-page"><h2>THE CAMPUS PRESS</h2><hr>
+<h3>Student projects on display</h3>
+<div class="columns"><p>Web technology students demonstrated the pages they built this term. Their projects included a calculator, a registration form, and an interactive issue tracker.</p><p>The exhibition showed how HTML structures a page, while CSS shapes its appearance and JavaScript responds to user input.</p><p>Visitors explored the demonstrations and asked how the forms display their results.</p></div></div>
+<figcaption>Today's News · Sample front page</figcaption></figure>
+<section><h2 class="scores">Sports Results</h2>
+<table><thead><tr><th>Sport</th><th>Winner</th></tr></thead><tbody><tr><td>Cricket</td><td>India</td></tr><tr><td>Football</td><td>Brazil</td></tr></tbody></table></section>
+<footer>© 2026 Daily News · Lab demonstration</footer>
 </main>
 </body>
 </html>
