@@ -30,3 +30,6 @@ dd { margin: 2px 0 13px; }
 button { border: 0; border-radius: 7px; color: white; background: #254987; padding: 9px 14px; font: inherit; cursor: pointer; }
 @media (max-width: 700px) { .content { grid-template-columns: 1fr; } }
 @media print { nav, button, footer { display: none; } .hero { color: #000; background: #fff; } .hero .role, .hero .intro { color: #000; } }
+.project-link { color: #214987; text-decoration-thickness: 1px; }
+.project-link:hover { color: #142747; }
+.project-link span { font-size: .8em; }
