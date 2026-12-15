@@ -12,14 +12,19 @@
 <main>
 <p class="lab-identity"><strong>Name:</strong> Kushagrah Agrawal <span aria-hidden="true">|</span> <strong>USN:</strong> 1BI24CS106</p>
 <h1>JSON, CSV, Dates and SHA-256</h1>
-<label>JSON<textarea id="source">[{"name":"Ada","score":92}]</textarea></label>
-<label>CSV<textarea id="csv">name,score
-Ada,92</textarea></label>
-<label>JSON date <input id="date" value='"2026-12-15T00:00:00Z"'></label>
-<label>Text <input id="text" value="hello"></label>
-<button id="parse">Parse JSON</button> <button id="iso">Parse date</button>
-<button id="export">JSON to CSV</button> <button id="import">CSV to JSON</button>
-<button id="hash">SHA-256</button><pre id="result" aria-live="polite"></pre>
+<label>JSON array<textarea id="source">[{"name":"Ada","score":92},{"name":"Lin","score":87}]</textarea></label>
+<label>CSV<textarea id="csv" rows="3">name,score
+Ada,92
+Lin,87</textarea></label>
+<label>JSON date <input id="date" size="28" value='"2026-12-15T00:00:00Z"'></label>
+<label>Text to hash <input id="text" value="hello"></label>
+<div class="run-grid">
+<section><h2>JSON object</h2><button id="parse">Parse JSON</button><pre id="result-parse" aria-live="polite">Awaiting input</pre></section>
+<section><h2>Date conversion</h2><button id="iso">Parse date</button><pre id="result-iso" aria-live="polite">Awaiting input</pre></section>
+<section><h2>CSV records</h2><button id="export">JSON to CSV</button><pre id="result-export" aria-live="polite">Awaiting input</pre></section>
+<section><h2>JSON records</h2><button id="import">CSV to JSON</button><pre id="result-import" aria-live="polite">Awaiting input</pre></section>
+<section><h2>SHA-256 digest</h2><button id="hash">Compute SHA-256</button><pre id="result-hash" aria-live="polite">Awaiting input</pre></section>
+</div>
 <script src="../vendor/papaparse.js"></script><script src="conversion.js"></script>
 </main>
 </body>

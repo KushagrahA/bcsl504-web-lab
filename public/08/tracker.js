@@ -1,6 +1,6 @@
 const h = React.createElement;
 class Tracker extends React.Component {
-  state = { issues: [], loading: true, error: '' };
+  state = { issues: [], loading: true, error: '', latestIssue: null };
 
   async componentDidMount() {
     try {
@@ -21,23 +21,26 @@ class Tracker extends React.Component {
     const title = data.get('title').trim();
     if (!title) return;
     const status = data.get('status');
-    this.setState(({ issues }) => ({
-      issues: [...issues, { id: (issues.at(-1)?.id ?? 0) + 1, title, status }]
-    }));
+    this.setState(({ issues }) => {
+      const latestIssue = { id: (issues.at(-1)?.id ?? 0) + 1, title, status };
+      return { issues: [...issues, latestIssue], latestIssue };
+    });
     form.reset();
   };
 
   render() {
-    const { issues, loading, error } = this.state;
+    const { issues, loading, error, latestIssue } = this.state;
     return h(React.Fragment, null,
       h('h1', null, 'React Issue Tracker'),
-      loading && h('p', { role: 'status' }, 'Loading issues…'),
+      h('p', { role: 'status' }, loading ? 'Loading issues…' : latestIssue
+        ? 'Issue #' + latestIssue.id + ' added. ' + issues.length + ' issues in the table.'
+        : issues.length + ' issues loaded.'),
       error && h('p', { role: 'alert' }, error),
       h('table', null,
         h('thead', null, h('tr', null, ...['ID', 'Issue', 'Status'].map(label =>
           h('th', { key: label, scope: 'col' }, label)))),
         h('tbody', null, ...issues.map(issue =>
-          h('tr', { key: issue.id }, h('td', null, issue.id),
+          h('tr', { key: issue.id, className: issue.id === latestIssue?.id ? 'new-issue' : undefined }, h('td', null, issue.id),
             h('td', null, issue.title), h('td', null, issue.status))))),
       h('h2', null, 'Add an issue'),
       h('form', { onSubmit: this.addIssue },

@@ -15,10 +15,10 @@ const actions = {
   }
 };
 for (const [id, action] of Object.entries(actions)) {
-  document.getElementById(id).addEventListener('click', async event => {
-    const result = document.getElementById('result');
+  document.getElementById(id).addEventListener('click', async () => {
+    const result = document.getElementById('result-' + id);
     try {
-      result.textContent = event.target.textContent + '\n' + await action();
+      result.textContent = await action();
     } catch (error) {
       result.textContent = error.message;
     }

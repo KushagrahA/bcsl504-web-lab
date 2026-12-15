@@ -12,29 +12,39 @@
 <main>
 <p class="lab-identity"><strong>Name:</strong> Kushagrah Agrawal <span aria-hidden="true">|</span> <strong>USN:</strong> 1BI24CS106</p>
 <h1>Ajax in JavaScript and jQuery</h1>
-<button id="xhr">Load text with XHR</button> <button id="ajax">Load text with $.ajax</button>
-<button id="json">Load with $.getJSON</button> <button id="parse">Parse with $.parseJSON</button>
-<pre id="result" aria-live="polite">Choose a method.</pre>
+<div class="run-grid">
+<section><h2>XMLHttpRequest</h2><button id="xhr">Load text with XHR</button><pre id="result-xhr" aria-live="polite">Ready to request message.txt</pre></section>
+<section><h2>jQuery Ajax</h2><button id="ajax">Load text with $.ajax</button><pre id="result-ajax" aria-live="polite">Ready to request message.txt</pre></section>
+<section><h2>JSON request</h2><button id="json">Load with $.getJSON</button><pre id="result-json" aria-live="polite">Ready to request data.json</pre></section>
+<section><h2>JSON parsing</h2><button id="parse">Parse with $.parseJSON</button><pre id="result-parse" aria-live="polite">Ready to parse the inline JSON string</pre></section>
+</div>
 <script src="../vendor/jquery.js"></script>
 <script>
-const show = message => { document.querySelector('#result').textContent = message; };
-const failure = () => show('Could not load the requested file.');
+const show = (id, message) => { document.querySelector('#result-' + id).textContent = message; };
+const failed = id => () => show(id, 'Request failed.');
+const responseText = (filename, status, body) => filename + ' · HTTP ' + status + '\n\n' + body;
 $('#xhr').on('click', () => {
   const request = new XMLHttpRequest();
   request.open('GET', 'message.txt');
-  request.onload = () => request.status === 200 ? show('XMLHttpRequest: ' + request.responseText) : failure();
-  request.onerror = failure;
+  request.onload = () => request.status === 200
+    ? show('xhr', responseText('message.txt', request.status, request.responseText))
+    : failed('xhr')();
+  request.onerror = failed('xhr');
   request.send();
 });
 $('#ajax').on('click', () => {
-  $.ajax({ url: 'message.txt', dataType: 'text' }).done(text => show('$.ajax: ' + text)).fail(failure);
+  $.ajax({ url: 'message.txt', dataType: 'text' })
+    .done((text, _, request) => show('ajax', responseText('message.txt', request.status, text)))
+    .fail(failed('ajax'));
 });
 $('#json').on('click', () => {
-  $.getJSON('data.json').done(data => show('$.getJSON: ' + JSON.stringify(data, null, 2))).fail(failure);
+  $.getJSON('data.json')
+    .done((data, _, request) => show('json', responseText('data.json', request.status, JSON.stringify(data, null, 2))))
+    .fail(failed('json'));
 });
 $('#parse').on('click', () => {
   const data = $.parseJSON('{"course":"Web Technology","program":10}');
-  show('$.parseJSON: ' + data.course + ', Program ' + data.program);
+  show('parse', 'Parsed inline JSON\n\n' + JSON.stringify(data, null, 2));
 });
 </script>
 </main>
