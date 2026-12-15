@@ -29,3 +29,11 @@ Run `node public/07/hash.cjs hello` to exercise Node’s `crypto.createHash()`. 
 2. [Workshop application](public/application) uses HTML, CSS, JavaScript, jQuery and a [PHP handler](api/apply.php). The handler validates inputs and displays the submitted details on the response page. It uses no database.
 
 For local PHP testing, use a temporary copy of `public/` with `api/` copied into it. Run `php -S 127.0.0.1:8765 -t /path/to/temporary-copy`. The production routing is defined in [vercel.json](vercel.json).
+
+## Live links
+
+- [Programs 1–10](https://kushagraha.github.io/bcsl504-web-lab/public/)
+- [Assignment 1 · Résumé and bio-data](https://kushagraha.github.io/bcsl504-web-lab/public/resume/)
+- [Assignment 2 · Workshop application](https://kushagraha.github.io/bcsl504-web-lab/public/application/)
+
+GitHub Pages hosts the public application and runs the PHP handler in the browser through WebAssembly. The server deployment uses the same handler as a PHP HTTP endpoint.

@@ -21,6 +21,10 @@
 <p id="count" aria-live="polite">0 / 500 characters</p>
 <button>Submit application</button>
 </form>
+<p id="submission-status" role="status"></p>
+<iframe id="php-result" title="PHP application confirmation" sandbox hidden
+  style="width:100%;min-height:440px;border:1px solid #c6d3d8"></iframe>
+<script type="module" src="pages-php.js"></script>
 <script src="../vendor/jquery.js"></script>
 <script>
 $('textarea').on('input', function () { $('#count').text(this.value.length + ' / 500 characters'); });
