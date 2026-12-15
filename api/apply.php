@@ -24,9 +24,23 @@ $name = field('name');
 $email = field('email');
 $track = field('track');
 $reason = field('reason');
+$experience = field('experience');
+$skills = $_POST['skills'] ?? [];
+$allowedSkills = ['HTML and CSS', 'JavaScript', 'React', 'PHP'];
+$validSkills = is_array($skills) && count($skills) <= count($allowedSkills);
+if ($validSkills) {
+    foreach ($skills as $skill) {
+        if (!in_array($skill, $allowedSkills, true)) {
+            $validSkills = false;
+            break;
+        }
+    }
+}
 $valid = $name !== '' && strlen($name) <= 400
     && strlen($email) <= 254 && filter_var($email, FILTER_VALIDATE_EMAIL)
     && in_array($track, ['Web Fundamentals', 'JavaScript', 'React'], true)
+    && in_array($experience, ['', 'Just getting started', 'Some practice', 'Built projects'], true)
+    && $validSkills
     && $reason !== '' && strlen($reason) <= 2000;
 
 if (!$valid) {
@@ -51,11 +65,17 @@ if (!$valid) {
 <dt>Name</dt><dd><?= escape($name) ?></dd>
 <dt>Email</dt><dd><?= escape($email) ?></dd>
 <dt>Workshop</dt><dd><?= escape($track) ?></dd>
-<dt>Reason for applying</dt><dd><?= nl2br(escape($reason)) ?></dd>
+<?php if ($experience !== ''): ?>
+<dt>Experience</dt><dd><?= escape($experience) ?></dd>
+<?php endif; ?>
+<?php if ($skills): ?>
+<dt>Skills</dt><dd><?= escape(implode(', ', array_unique($skills))) ?></dd>
+<?php endif; ?>
+<dt>Learning goal</dt><dd><?= nl2br(escape($reason)) ?></dd>
 </dl>
 <?php else: ?>
 <h1>Check your application</h1>
-<p>Enter a name, valid email address, workshop, and reason for applying.</p>
+<p>Check your name, email, workshop, preferences, and learning goal before trying again.</p>
 <?php endif; ?>
 <p><a class="return" href="/application/">Return to application form</a></p>
 </section></main>

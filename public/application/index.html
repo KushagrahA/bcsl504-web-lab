@@ -15,30 +15,69 @@
 <p>Choose a topic and tell us what you want to learn.</p>
 <h2>Workshop tracks</h2>
 <ul><li>Web Fundamentals</li><li>JavaScript</li><li>React</li></ul>
-<p>This is a lab demonstration. Use sample details. Your submission appears on a confirmation page.</p>
+<p class="demo-note">This is a lab demo. Use sample details to try the form.</p>
 </section>
 <section class="panel">
-<h2>Your details</h2>
 <form action="/api/apply.php" method="post">
-<label>Full name <input name="name" autocomplete="name" maxlength="100" placeholder="Sample Student" required></label>
-<label>Email <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="student@example.com" required></label>
-<label>Workshop <select name="track" required>
+<fieldset>
+<legend>Your details</legend>
+<div class="field-grid">
+<div class="field">
+<label for="name">Full name</label>
+<input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Sample Student" aria-describedby="name-error" required>
+<p class="field-error" id="name-error"></p>
+</div>
+<div class="field">
+<label for="email">Email</label>
+<input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="student@example.com" aria-describedby="email-error" required>
+<p class="field-error" id="email-error"></p>
+</div>
+</div>
+</fieldset>
+<fieldset>
+<legend>Workshop preferences</legend>
+<div class="field-grid">
+<div class="field">
+<label for="track">Workshop</label>
+<select id="track" name="track" aria-describedby="track-error" required>
 <option value="" selected disabled>Choose a workshop</option>
 <option>Web Fundamentals</option><option>JavaScript</option><option>React</option>
-</select></label>
-<label>Why are you interested? <textarea name="reason" maxlength="500" aria-describedby="count" placeholder="What would you like to learn?" required></textarea></label>
-<p id="count">0 / 500 characters</p>
+</select>
+<p class="field-error" id="track-error"></p>
+</div>
+<div class="field">
+<label for="experience">Experience <span class="optional">(optional)</span></label>
+<select id="experience" name="experience" aria-describedby="experience-error">
+<option value="">Choose your level</option>
+<option>Just getting started</option><option>Some practice</option><option>Built projects</option>
+</select>
+<p class="field-error" id="experience-error"></p>
+</div>
+</div>
+<fieldset class="skills">
+<legend>What have you tried? <span class="optional">(optional)</span></legend>
+<div class="choices">
+<label><input type="checkbox" name="skills[]" value="HTML and CSS"> HTML and CSS</label>
+<label><input type="checkbox" name="skills[]" value="JavaScript"> JavaScript</label>
+<label><input type="checkbox" name="skills[]" value="React"> React</label>
+<label><input type="checkbox" name="skills[]" value="PHP"> PHP</label>
+</div>
+</fieldset>
+<div class="field">
+<label for="reason">What would you like to learn?</label>
+<textarea id="reason" name="reason" maxlength="500" aria-describedby="count reason-error" placeholder="For example, I want to build my first interactive page." required></textarea>
+<div class="field-meta"><p class="field-error" id="reason-error"></p><p id="count">0 / 500 characters</p></div>
+</div>
+</fieldset>
 <button>Submit application</button>
 </form>
 </section>
 </div>
 <p id="submission-status" role="status"></p>
 <iframe id="php-result" title="PHP application confirmation" sandbox hidden></iframe>
-<script type="module" src="pages-php.js"></script>
 <script src="../vendor/jquery.js"></script>
-<script>
-$('textarea').on('input', function () { $('#count').text(this.value.length + ' / 500 characters'); });
-</script>
+<script src="form.js"></script>
+<script type="module" src="pages-php.js"></script>
 </main>
 </body>
 </html>

@@ -21,7 +21,11 @@ if (location.pathname.startsWith('/bcsl504-web-lab/public/application/')) {
     try {
       runtime ??= loadRuntime();
       const { php, source } = await runtime;
-      const json = JSON.stringify(Object.fromEntries(new FormData(form)));
+      const formData = new FormData(form);
+      const fields = Object.fromEntries(formData);
+      delete fields['skills[]'];
+      fields.skills = formData.getAll('skills[]');
+      const json = JSON.stringify(fields);
       const hex = Array.from(new TextEncoder().encode(json), byte => byte.toString(16).padStart(2, '0')).join('');
       const opening = '<?php\ndeclare(strict_types=1);';
       if (!source.startsWith(opening)) throw new Error('Unexpected PHP handler format.');

@@ -4,9 +4,9 @@ body { margin: 0; }
 header { background: white; border-bottom: 1px solid #d8e1ec; }
 header div { max-width: 1080px; margin: auto; padding: 16px 24px; font-weight: 750; }
 main { max-width: 1080px; margin: auto; padding: clamp(16px, 5vw, 48px) clamp(12px, 4vw, 24px); }
-.layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); border: 1px solid #d5dfea; border-radius: 16px; overflow: hidden; }
+.layout { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); border: 1px solid #d5dfea; border-radius: 16px; overflow: hidden; }
 .info { background: #17345d; color: white; padding: clamp(22px, 5vw, 42px); }
-.info h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.07; letter-spacing: -.045em; margin: 0 0 14px; }
+.info h1 { font-size: clamp(2rem, 4.2vw, 2.8rem); line-height: 1.07; letter-spacing: -.045em; margin: 0 0 14px; }
 .info p { color: #e0edff; }
 .info h2 { border-top: 1px solid #7797ba; padding-top: 18px; margin-top: 24px; font-size: 1.05rem; }
 .panel, .confirmation { background: white; padding: clamp(20px, 5vw, 38px); }
@@ -15,7 +15,7 @@ label { display: block; font-weight: 680; margin: 0 0 13px; }
 input, select, textarea { width: 100%; display: block; margin-top: 5px; border: 1px solid #8494aa; border-radius: 7px; padding: 9px 11px; color: #14243b; background: #fbfcff; font: inherit; }
 textarea { min-height: 96px; resize: vertical; }
 :focus-visible { outline: 3px solid #5483cf; outline-offset: 2px; }
-#count { text-align: right; margin: -8px 0 13px; font-size: .85rem; color: #425875; }
+#count { margin: 4px 0 0 auto; white-space: nowrap; font-size: .85rem; color: #425875; }
 button, .return { display: inline-block; border: 0; border-radius: 7px; background: #224b8f; color: white; padding: 10px 15px; font: 680 1rem/1.4 system-ui, sans-serif; text-decoration: none; cursor: pointer; }
 button:disabled { opacity: .65; cursor: wait; }
 #submission-status:empty { display: none; }
@@ -25,4 +25,22 @@ iframe { width: 100%; min-height: 590px; border: 1px solid #d5dfea; border-radiu
 .confirmation dl { padding: 15px 18px; border-radius: 9px; background: #f1f5fb; }
 .confirmation dt { font-weight: 700; }
 .confirmation dd { margin: 2px 0 12px; overflow-wrap: anywhere; }
+.demo-note { margin-top: 24px; font-size: .9rem; }
+fieldset { border: 0; padding: 0; margin: 0 0 18px; min-inline-size: 0; }
+fieldset + fieldset { padding-top: 14px; border-top: 1px solid #d8e1ec; }
+legend { font-size: 1.13rem; font-weight: 750; padding: 0 8px 0 0; margin-bottom: 7px; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-bottom: 12px; }
+.field label { margin: 0; }
+.optional { color: #526381; font-size: .84rem; font-weight: 400; }
+.skills { margin-block: 10px 15px; }
+.skills legend { font-size: 1rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 7px; }
+.choices label { display: flex; align-items: center; gap: 6px; border: 1px solid #c6d6e8; border-radius: 6px; padding: 4px 9px; margin: 0; font-size: .9rem; font-weight: 500; cursor: pointer; }
+.choices label:has(input:checked) { background: #e7effd; border-color: #7da4d8; }
+.choices input { width: auto; margin: 0; accent-color: #224b8f; }
+.field-meta { display: flex; justify-content: space-between; gap: 8px; }
+.field-error { margin: 4px 0 0; color: #a12934; font-size: .875rem; }
+.field-error:empty { display: none; }
+[aria-invalid="true"] { border-color: #a12934; }
+@media (max-width: 460px) { .field-grid { grid-template-columns: 1fr; } }
 @media (max-width: 730px) { .layout { grid-template-columns: 1fr; } }
