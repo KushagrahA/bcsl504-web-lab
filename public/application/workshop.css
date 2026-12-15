@@ -1,0 +1,28 @@
+:root { font: 16px/1.55 system-ui, sans-serif; background: #eef3f9; color: #14243b; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: white; border-bottom: 1px solid #d8e1ec; }
+header div { max-width: 1080px; margin: auto; padding: 16px 24px; font-weight: 750; }
+main { max-width: 1080px; margin: auto; padding: clamp(16px, 5vw, 48px) clamp(12px, 4vw, 24px); }
+.layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); border: 1px solid #d5dfea; border-radius: 16px; overflow: hidden; }
+.info { background: #17345d; color: white; padding: clamp(22px, 5vw, 42px); }
+.info h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.07; letter-spacing: -.045em; margin: 0 0 14px; }
+.info p { color: #e0edff; }
+.info h2 { border-top: 1px solid #7797ba; padding-top: 18px; margin-top: 24px; font-size: 1.05rem; }
+.panel, .confirmation { background: white; padding: clamp(20px, 5vw, 38px); }
+.panel h2 { margin: 0 0 14px; font-size: 1.4rem; }
+label { display: block; font-weight: 680; margin: 0 0 13px; }
+input, select, textarea { width: 100%; display: block; margin-top: 5px; border: 1px solid #8494aa; border-radius: 7px; padding: 9px 11px; color: #14243b; background: #fbfcff; font: inherit; }
+textarea { min-height: 96px; resize: vertical; }
+:focus-visible { outline: 3px solid #5483cf; outline-offset: 2px; }
+#count { text-align: right; margin: -8px 0 13px; font-size: .85rem; color: #425875; }
+button, .return { display: inline-block; border: 0; border-radius: 7px; background: #224b8f; color: white; padding: 10px 15px; font: 680 1rem/1.4 system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+#submission-status:empty { display: none; }
+iframe { width: 100%; min-height: 590px; border: 1px solid #d5dfea; border-radius: 12px; }
+.confirmation { max-width: 640px; margin: auto; border: 1px solid #d5dfea; border-radius: 16px; }
+.confirmation h1 { letter-spacing: -.03em; margin: 0 0 8px; line-height: 1.12; }
+.confirmation dl { padding: 15px 18px; border-radius: 9px; background: #f1f5fb; }
+.confirmation dt { font-weight: 700; }
+.confirmation dd { margin: 2px 0 12px; overflow-wrap: anywhere; }
+@media (max-width: 730px) { .layout { grid-template-columns: 1fr; } }

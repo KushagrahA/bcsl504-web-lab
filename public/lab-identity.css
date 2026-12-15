@@ -1,0 +1,7 @@
+.lab-identity {
+  margin: 0 0 12px;
+  padding: 4px 0;
+  font: 0.875rem/1.5 system-ui, sans-serif;
+  color: #1b2a39;
+}
+.lab-identity span { margin: 0 0.45em; color: #55636f; }

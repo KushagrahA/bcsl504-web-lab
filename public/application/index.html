@@ -3,27 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workshop Application</title>
-<link rel="stylesheet" href="../lab.css">
-
+<title>Web Workshop Application</title>
+<link rel="stylesheet" href="workshop.css">
 </head>
 <body>
+<header><div>Web Technology Workshop</div></header>
 <main>
-<h1>Web Workshop Application</h1>
-<p>Use sample details for this lab exercise. The form displays a confirmation after you submit.</p>
+<div class="layout">
+<section class="info">
+<h1>Workshop application</h1>
+<p>Choose a topic and tell us what you want to learn.</p>
+<h2>Workshop tracks</h2>
+<ul><li>Web Fundamentals</li><li>JavaScript</li><li>React</li></ul>
+<p>This is a lab demonstration. Use sample details. Your submission appears on a confirmation page.</p>
+</section>
+<section class="panel">
+<h2>Your details</h2>
 <form action="/api/apply.php" method="post">
-<label>Full name <input name="name" maxlength="100" required></label>
-<label>Email <input name="email" type="email" maxlength="254" required></label>
-<label>Workshop <select name="track">
+<label>Full name <input name="name" autocomplete="name" maxlength="100" placeholder="Sample Student" required></label>
+<label>Email <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="student@example.com" required></label>
+<label>Workshop <select name="track" required>
+<option value="" selected disabled>Choose a workshop</option>
 <option>Web Fundamentals</option><option>JavaScript</option><option>React</option>
 </select></label>
-<label>Why are you interested? <textarea name="reason" maxlength="500" required></textarea></label>
-<p id="count" aria-live="polite">0 / 500 characters</p>
+<label>Why are you interested? <textarea name="reason" maxlength="500" aria-describedby="count" placeholder="What would you like to learn?" required></textarea></label>
+<p id="count">0 / 500 characters</p>
 <button>Submit application</button>
 </form>
+</section>
+</div>
 <p id="submission-status" role="status"></p>
-<iframe id="php-result" title="PHP application confirmation" sandbox hidden
-  style="width:100%;min-height:440px;border:1px solid #c6d3d8"></iframe>
+<iframe id="php-result" title="PHP application confirmation" sandbox hidden></iframe>
 <script type="module" src="pages-php.js"></script>
 <script src="../vendor/jquery.js"></script>
 <script>

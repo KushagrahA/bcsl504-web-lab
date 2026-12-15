@@ -39,11 +39,14 @@ if (!$valid) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Application confirmation</title>
-<link rel="stylesheet" href="/lab.css">
+<link rel="stylesheet" href="/application/workshop.css">
 </head>
-<body><main>
+<body>
+<header><div>Web Technology Workshop</div></header>
+<main><section class="confirmation">
 <?php if ($valid): ?>
 <h1>Application received</h1>
+<p>Review the details you entered below.</p>
 <dl>
 <dt>Name</dt><dd><?= escape($name) ?></dd>
 <dt>Email</dt><dd><?= escape($email) ?></dd>
@@ -54,6 +57,7 @@ if (!$valid) {
 <h1>Check your application</h1>
 <p>Enter a name, valid email address, workshop, and reason for applying.</p>
 <?php endif; ?>
-<p><a href="/application/">Return to application form</a></p>
-</main></body>
+<p><a class="return" href="/application/">Return to application form</a></p>
+</section></main>
+</body>
 </html>

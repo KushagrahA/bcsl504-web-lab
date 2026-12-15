@@ -4,19 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kushagrah Agrawal | Bio-data</title>
-<link rel="stylesheet" href="../lab.css">
-
+<link rel="stylesheet" href="profile.css">
 </head>
 <body>
+<header class="site-header"><div class="shell">
+<a class="brand" href="./"><span class="initials" aria-hidden="true">KA</span>Kushagrah Agrawal</a>
+<nav aria-label="Profile"><a href="./">Résumé</a><a href="bio.html" aria-current="page">Bio-data</a></nav>
+</div></header>
 <main>
-<nav aria-label="Profile"><a href="index.html">Résumé</a><a href="bio.html">Bio-data</a></nav>
-<h1>Bio-data</h1><dl>
+<section class="hero"><div class="shell"><h1>Bio-data</h1><p class="intro">Academic profile and areas of interest</p></div></section>
+<div class="shell bio">
+<section class="card">
+<dl>
 <dt>Name</dt><dd>Kushagrah Agrawal</dd>
-<dt>Field of study</dt><dd>Computer Science and Engineering</dd>
-<dt>Institution</dt><dd>Bangalore Institute of Technology</dd>
-<dt>Interests</dt><dd>Web development, algorithms and software tools</dd>
-</dl><button id="print">Print this page</button>
-<script>document.querySelector('#print').addEventListener('click', () => window.print());</script>
+<dt>Degree</dt><dd>B.E. in Computer Science and Engineering</dd>
+<dt>Institution</dt><dd>Bangalore Institute of Technology, Bengaluru</dd>
+<dt>Academic period</dt><dd>2024–2028</dd>
+<dt>Areas of interest</dt><dd>Applied machine learning, desktop software and web development</dd>
+</dl>
+</section>
+<button id="print" type="button">Print bio-data</button>
+</div>
 </main>
+<footer><div class="shell">Kushagrah Agrawal · <a href="./">Résumé</a></div></footer>
+<script>document.querySelector('#print').addEventListener('click', () => window.print());</script>
 </body>
 </html>

@@ -36,7 +36,7 @@ if (location.pathname.startsWith('/bcsl504-web-lab/public/application/')) {
       }
       if (!html.includes('<!doctype html>')) throw new Error('The PHP response was empty.');
       const result = document.querySelector('#php-result');
-      result.srcdoc = html.replace('href="/lab.css"', 'href="../lab.css"')
+      result.srcdoc = html.replace('href="/application/workshop.css"', 'href="./workshop.css"')
         .replace('href="/application/"', 'href="./"');
       result.hidden = false;
       status.textContent = 'PHP confirmation ready.';
